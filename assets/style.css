@@ -1,3 +1,11 @@
+
+/* ==========================================
+   BUSINESS ANALYTICS COPILOT
+   GLOBAL STYLESHEET
+========================================== */
+
+/* ---------- 1. COLOR VARIABLES ---------- */
+
 :root {
     --bac-background: #f7f9fc;
     --bac-surface: #ffffff;
@@ -11,6 +19,8 @@
     --bac-shadow: 0 8px 24px rgba(23, 43, 77, 0.06);
 }
 
+/* ---------- 2. MAIN APPLICATION ---------- */
+
 .stApp,
 [data-testid="stAppViewContainer"] {
     background: var(--bac-background);
@@ -18,9 +28,13 @@
 }
 
 .block-container {
+    width: 100%;
     max-width: 1440px;
-    padding: 1.15rem 2.4rem 3rem;
+    padding: 1.5rem 2.4rem 3rem;
+    box-sizing: border-box;
 }
+
+/* ---------- 3. TYPOGRAPHY ---------- */
 
 .stApp h1,
 .stApp h2,
@@ -49,6 +63,8 @@
     color: var(--bac-muted);
 }
 
+/* ---------- 4. SIDEBAR ---------- */
+
 [data-testid="stSidebar"] {
     background: #f1f5f9;
     border-right: 1px solid var(--bac-border);
@@ -58,24 +74,56 @@
     gap: 0.7rem;
 }
 
+[data-testid="stSidebar"] [data-testid="stRadio"] {
+    margin-top: 0;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] label {
+    border-radius: 0.65rem;
+    padding: 0.17rem 0.4rem;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
+    background: rgba(37, 99, 235, 0.07);
+}
+
+/* ---------- 5. GLOBAL HEADER ---------- */
+
 .st-key-bac_global_header {
     background: var(--bac-background);
     border-bottom: 1px solid var(--bac-border);
-    margin-bottom: 1.6rem;
-    padding: 0.35rem 0 0.9rem;
+    margin-top: 0;
+    margin-bottom: 1.25rem;
+    padding: 0.75rem 0 1rem;
+    width: 100%;
+    box-sizing: border-box;
 }
 
-.st-key-bac_global_header .stButton > button {
-    font-size: 0.75rem;
-    min-height: 2.4rem;
-    padding: 0.35rem 0.35rem;
+/* Header vertical alignment */
+
+.st-key-bac_global_header [data-testid="stHorizontalBlock"] {
+    align-items: center;
+    gap: 0.75rem;
 }
+
+/* Header buttons */
+
+.st-key-bac_global_header .stButton > button {
+    font-size: 0.82rem;
+    min-height: 2.5rem;
+    padding: 0.4rem 0.65rem;
+    white-space: nowrap;
+}
+
+/* ---------- 6. BRAND SECTION ---------- */
 
 .st-key-bac_brand,
 .st-key-bac_sidebar_brand {
+    display: flex;
     align-items: center;
     color: var(--bac-heading);
-    gap: 0.55rem;
+    gap: 0.65rem;
+    min-height: 2.5rem;
 }
 
 .st-key-bac_brand [data-testid="stMarkdownContainer"]:first-child,
@@ -92,6 +140,8 @@
     line-height: 1.2;
 }
 
+/* ---------- 7. AVATAR ---------- */
+
 .bac-avatar {
     align-items: center;
     background: #dbeafe;
@@ -103,12 +153,37 @@
     height: 2rem;
     justify-content: center;
     width: 2rem;
+    flex-shrink: 0;
 }
+
+/* ---------- 8. TOP NAVIGATION ---------- */
+
+.st-key-bac_top_navigation {
+    width: 100%;
+}
+
+.st-key-bac_top_navigation [data-testid="stHorizontalBlock"] {
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.st-key-bac_top_navigation .stButton > button {
+    width: 100%;
+    min-height: 2.65rem;
+    border-radius: 0.7rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* ---------- 9. SIDEBAR DIVIDERS ---------- */
 
 .bac-sidebar-divider {
     border-top: 1px solid var(--bac-border);
     margin: 0.2rem 0 0.65rem;
 }
+
+/* ---------- 10. SIDEBAR GROUP LABELS ---------- */
 
 .bac-nav-group,
 .bac-sidebar-status-label {
@@ -120,18 +195,7 @@
     text-transform: uppercase;
 }
 
-[data-testid="stSidebar"] [data-testid="stRadio"] {
-    margin-top: -0.35rem;
-}
-
-[data-testid="stSidebar"] [data-testid="stRadio"] label {
-    border-radius: 0.65rem;
-    padding: 0.17rem 0.4rem;
-}
-
-[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
-    background: rgba(37, 99, 235, 0.07);
-}
+/* ---------- 11. CARDS ---------- */
 
 [data-testid="stSidebar"] [data-testid="stVerticalBlockBorderWrapper"],
 .stApp [data-testid="stVerticalBlockBorderWrapper"] {
@@ -140,6 +204,8 @@
     border-radius: 1rem;
     box-shadow: var(--bac-shadow);
 }
+
+/* ---------- 12. METRICS ---------- */
 
 .stMetric {
     background: var(--bac-surface);
@@ -159,12 +225,15 @@
     font-weight: 720;
 }
 
+/* ---------- 13. BUTTONS ---------- */
+
 .stButton > button,
 .stDownloadButton > button {
     border-radius: 0.7rem;
     font-weight: 650;
     min-height: 2.55rem;
-    transition: border-color 120ms ease, background-color 120ms ease;
+    transition: border-color 120ms ease,
+                background-color 120ms ease;
 }
 
 .stButton > button:hover,
@@ -172,11 +241,15 @@
     border-color: var(--bac-primary);
 }
 
+/* ---------- 14. FILE UPLOADER ---------- */
+
 .stApp [data-testid="stFileUploaderDropzone"] {
     background: var(--bac-surface);
     border: 1px dashed #94a3b8;
     border-radius: 1rem;
 }
+
+/* ---------- 15. DATA TABLES ---------- */
 
 .stApp [data-testid="stDataFrame"],
 .stApp [data-testid="stTable"] {
@@ -184,6 +257,8 @@
     border-radius: 0.8rem;
     overflow: hidden;
 }
+
+/* ---------- 16. TEXT ELEMENTS ---------- */
 
 .bac-eyebrow {
     color: var(--bac-accent);
@@ -237,21 +312,29 @@
     line-height: 1.5;
 }
 
+/* ---------- 17. TABLET RESPONSIVENESS ---------- */
+
 @media (max-width: 900px) {
+
     .block-container {
-        padding: 0.8rem 1rem 2rem;
+        padding: 1rem 1rem 2rem;
     }
 
     .st-key-bac_global_header {
+        padding: 0.6rem 0 0.8rem;
         margin-bottom: 1rem;
     }
 
     .stMetric {
         min-height: 5rem;
     }
+
 }
 
+/* ---------- 18. MOBILE RESPONSIVENESS ---------- */
+
 @media (max-width: 600px) {
+
     .block-container {
         padding-left: 0.75rem;
         padding-right: 0.75rem;
@@ -272,4 +355,20 @@
     .stMetric [data-testid="stMetricValue"] {
         font-size: 1.35rem;
     }
+
 }
+
+/* ---------- 19. GENERAL LAYOUT SAFETY ---------- */
+
+.stApp {
+    overflow-x: hidden;
+}
+
+[data-testid="stAppViewContainer"] {
+    min-width: 0;
+}
+
+.stApp [data-testid="stHorizontalBlock"] {
+    min-width: 0;
+}
+
