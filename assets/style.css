@@ -22,7 +22,9 @@
 .block-container {
     box-sizing: border-box;
     max-width: 1440px;
-    padding: 1.4rem 2.25rem 3rem;
+    padding-left: 2.25rem;
+    padding-right: 2.25rem;
+    padding-bottom: 3rem;
     width: 100%;
 }
 
@@ -292,7 +294,9 @@
 
 @media (max-width: 900px) {
     .block-container {
-        padding: 1rem 1.2rem 2.5rem;
+        padding-left: 1.2rem;
+        padding-right: 1.2rem;
+        padding-bottom: 2.5rem;
     }
 
     .stMetric {
@@ -304,10 +308,6 @@
     .block-container {
         padding-left: 0.8rem;
         padding-right: 0.8rem;
-    }
-
-    .st-key-bac_global_header {
-        margin-top: 2rem;
     }
 
     .stApp h1 {
@@ -331,14 +331,3 @@
     }
 }
 
-.stApp {
-    overflow-x: hidden;
-}
-
-[data-testid="stAppViewContainer"] {
-    min-width: 0;
-}
-
-.stApp [data-testid="stHorizontalBlock"] {
-    min-width: 0;
-}

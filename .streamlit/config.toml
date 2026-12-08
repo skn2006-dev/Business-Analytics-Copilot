@@ -1,5 +1,6 @@
 [theme]
 base = "light"
+paddingTop = "3.5rem"
 primaryColor = "#2563EB"
 backgroundColor = "#F7F9FC"
 secondaryBackgroundColor = "#FFFFFF"
