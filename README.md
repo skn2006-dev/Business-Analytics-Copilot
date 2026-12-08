@@ -17,7 +17,7 @@ The app also supports legacy `.xls` files through `xlrd`. If an Excel workbook c
 
 ## Interface
 
-The workspace uses grouped sidebar navigation, a compact header for overview, workspace, analysis, insights, and reports, and a light/dark theme toggle. Layouts adapt for smaller screens; on narrow mobile screens, use the sidebar menu for navigation.
+The workspace uses grouped sidebar navigation, a compact header for overview, workspace, analysis, insights, and reports, and a light/dark theme toggle. **Reports** is an alternate entry to the existing export page. Layouts adapt for smaller screens; on narrow mobile screens, use the sidebar menu for navigation.
 
 ## Workflow
 

@@ -82,6 +82,7 @@ PAGES = [
     "AI Recommendations",
     "Business Insights",
     "Export Results",
+    "Reports",
 ]
 
 style_path = Path(__file__).parent / "assets" / "style.css"
@@ -167,16 +168,15 @@ def render_home() -> None:
         with st.container(border=True, key="bac_workspace_preview"):
             st.markdown('<div class="bac-preview-label">Workspace preview</div>', unsafe_allow_html=True)
             if data is None:
-                st.markdown("### Your next analysis starts here")
-                st.write("A clear view of your dataset, its quality, and the next useful questions.")
+                st.markdown("### Start with your data")
+                st.caption("A clear view of your dataset, quality, and next useful questions.")
                 st.badge("Ready for a dataset", icon=":material/cloud_upload:", color="blue")
-                st.markdown(" ")
                 st.caption("CSV · Excel (.xlsx) · Excel (.xls)")
             else:
                 groups = classify_columns(data)
-                st.markdown(f"### {st.session_state.source_name}")
+                st.markdown(f"**{st.session_state.source_name}**")
                 st.badge("Analysis workspace ready", icon=":material/check_circle:", color="green")
-                st.markdown(" ")
+                st.caption("Your dataset is ready to explore.")
                 render_metric_cards(
                     [
                         ("Rows", f"{len(data):,}", None),
@@ -193,7 +193,7 @@ def render_home() -> None:
                 )
 
     st.markdown('<div id="features"></div>', unsafe_allow_html=True)
-    st.subheader("Everything you need to move from data to decisions")
+    st.subheader("From data to confident decisions")
     render_feature_cards(
         [
             ("table_view", "Smart data profiling", "Understand your dataset through automated summaries and column analysis."),
@@ -215,7 +215,7 @@ def render_home() -> None:
     steps = st.columns(5, gap="small")
     for index, (column, (title, description)) in enumerate(zip(steps, workflow), start=1):
         with column:
-            with st.container(border=True, key=f"bac_workflow_step_{index}"):
+            with st.container(key=f"bac_workflow_step_{index}"):
                 st.markdown(f'<span class="bac-step-number">{index}</span>', unsafe_allow_html=True)
                 st.markdown(f"**{title}**")
                 st.caption(description)
@@ -854,9 +854,9 @@ def render_insights(data: pd.DataFrame) -> None:
     )
 
 
-def render_exports(original: pd.DataFrame) -> None:
+def render_exports(original: pd.DataFrame, *, page: str = "Export Results") -> None:
     render_page_intro(
-        "Reports and exports",
+        "Reports" if page == "Reports" else "Export results",
         "Download the current analysis outputs for sharing, presentation, or further work.",
         eyebrow="Reports",
         icon="download",
@@ -998,5 +998,5 @@ else:
         render_recommendations(analysis_data())
     elif page == "Business Insights":
         render_insights(analysis_data())
-    elif page == "Export Results":
-        render_exports(current_data())
+    elif page in {"Export Results", "Reports"}:
+        render_exports(current_data(), page=page)

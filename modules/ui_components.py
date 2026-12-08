@@ -25,6 +25,7 @@ PAGE_ICONS = {
     "AI Recommendations": "lightbulb",
     "Business Insights": "insights",
     "Export Results": "download",
+    "Reports": "description",
 }
 
 NAVIGATION_GROUPS = (
@@ -39,7 +40,7 @@ NAVIGATION_GROUPS = (
         ),
     ),
     ("Intelligence", ("AI Recommendations", "Business Insights")),
-    ("Export", ("Export Results",)),
+    ("Export", ("Export Results", "Reports")),
 )
 
 TOP_NAVIGATION = (
@@ -47,32 +48,43 @@ TOP_NAVIGATION = (
     ("Workspace", "Dataset Upload"),
     ("Analysis", "Exploratory Data Analysis"),
     ("Insights", "Business Insights"),
-    ("Reports", "Export Results"),
+    ("Reports", "Reports"),
 )
 
 DARK_MODE_STYLES = """
 :root {
-  --bac-bg: #111827;
+  --bac-background: #111827;
   --bac-surface: #182235;
-  --bac-surface-soft: #1e293b;
+  --bac-surface-muted: #1e293b;
+  --bac-heading: #e5edf7;
   --bac-text: #e5edf7;
   --bac-muted: #a7b5c8;
   --bac-border: #34445c;
-  --bac-primary: #2dd4bf;
-  --bac-primary-contrast: #102a36;
+  --bac-primary: #60a5fa;
+  --bac-accent: #2dd4bf;
+  --bac-accent-text: #2dd4bf;
+  --bac-primary-soft: #1e3a5f;
+  --bac-sidebar-background: #182235;
   color-scheme: dark;
 }
-.stApp, [data-testid="stAppViewContainer"] { background: var(--bac-bg) !important; color: var(--bac-text); }
-[data-testid="stSidebar"] { background: var(--bac-surface) !important; border-right-color: var(--bac-border) !important; }
-[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
-[data-testid="stSidebar"] label,
-.stApp [data-testid="stMarkdownContainer"] p,
-.stApp h1, .stApp h2, .stApp h3 { color: var(--bac-text); }
-.stMetric, [data-testid="stVerticalBlockBorderWrapper"] { background: var(--bac-surface) !important; border-color: var(--bac-border) !important; }
-.stApp input, .stApp textarea, .stApp [data-baseweb="select"] > div { background: var(--bac-surface-soft) !important; color: var(--bac-text) !important; border-color: var(--bac-border) !important; }
-.stApp [data-testid="stFileUploaderDropzone"] { background: var(--bac-surface-soft) !important; border-color: var(--bac-border) !important; }
-.stApp [data-testid="stAlert"] { background: var(--bac-surface-soft); color: var(--bac-text); }
-.stApp .stButton > button[kind="primary"] { color: var(--bac-primary-contrast) !important; }
+.stApp, [data-testid="stAppViewContainer"] { background: var(--bac-background) !important; color: var(--bac-text); }
+[data-testid="stSidebar"] { background: var(--bac-sidebar-background) !important; border-right-color: var(--bac-border) !important; }
+.stApp h1, .stApp h2, .stApp h3,
+.stApp p, .stApp label { color: var(--bac-text); }
+[data-testid="stVerticalBlockBorderWrapper"] { background: var(--bac-surface) !important; border-color: var(--bac-border) !important; }
+.stMetric { background: transparent !important; }
+.stApp input, .stApp textarea, .stApp [data-baseweb="select"] > div { background: var(--bac-surface-muted) !important; color: var(--bac-text) !important; border-color: var(--bac-border) !important; }
+.stApp [data-testid="stFileUploaderDropzone"] { background: var(--bac-surface-muted) !important; border-color: var(--bac-border) !important; }
+.stApp [data-testid="stAlert"] { background: var(--bac-surface-muted); color: var(--bac-text); }
+.st-key-bac_global_header { background: var(--bac-background); }
+.st-key-bac_global_header .stButton > button[kind="primary"] { background: var(--bac-primary-soft) !important; }
+.st-key-bac_top_navigation .stButton > button[kind="primary"] { box-shadow: inset 0 -2px 0 var(--bac-primary); }
+.bac-sidebar-divider { border-color: var(--bac-border); }
+.bac-nav-group, .bac-sidebar-status-label, .bac-page-description,
+.bac-hero-copy, .bac-status-note { color: var(--bac-muted) !important; }
+.bac-eyebrow, .bac-step-number { color: var(--bac-accent-text); }
+.bac-step-number { background: #183c3d; }
+.bac-secondary-link { color: var(--bac-primary); }
 .bac-avatar { background: #243b58; color: #cfe4ff; }
 """
 
@@ -104,8 +116,8 @@ def render_top_navigation(
                 st.markdown(":material/analytics:")
                 st.markdown("**Business Analytics**  \nCopilot")
         with tools:
-            toggle, help_column, avatar = st.columns(
-                [1.6, 0.9, 0.5], vertical_alignment="center", gap="small"
+            toggle, help_column, profile_column = st.columns(
+                [1.25, 0.9, 0.7], vertical_alignment="center", gap="small"
             )
             with toggle:
                 st.toggle(
@@ -121,18 +133,25 @@ def render_top_navigation(
                         "then select and apply cleaning actions before exploring the results."
                     )
                     st.caption("Your uploaded data remains in this browser session.")
-            with avatar:
-                st.markdown(
-                    '<div class="bac-avatar" aria-label="Business Analytics profile">BA</div>',
-                    unsafe_allow_html=True,
-                )
+            with profile_column:
+                with st.popover(
+                    "BA",
+                    icon=":material/person:",
+                    help="Open the workspace profile.",
+                    key="bac_profile",
+                ):
+                    st.subheader("Workspace profile")
+                    st.caption("Local session · no account connected")
         with st.container(key="bac_top_navigation"):
             nav_columns = st.columns(len(TOP_NAVIGATION), gap="small")
             for column, (label, destination) in zip(nav_columns, TOP_NAVIGATION):
                 with column:
+                    is_active = current_page == destination or (
+                        destination == "Reports" and current_page == "Export Results"
+                    )
                     column.button(
                         label,
-                        type="primary" if current_page == destination else "tertiary",
+                        type="primary" if is_active else "tertiary",
                         width="stretch",
                         key=f"topnav_{destination.lower().replace(' ', '_')}",
                         on_click=on_navigate,
@@ -150,17 +169,6 @@ def render_sidebar_navigation(
     column_count: int = 0,
 ) -> None:
     with st.sidebar:
-        with st.container(
-            horizontal=True,
-            vertical_alignment="center",
-            gap="small",
-            key="bac_sidebar_brand",
-        ):
-            st.markdown(":material/analytics:")
-            st.markdown("**Business Analytics**  \nCopilot")
-        st.caption("Your intelligent data analysis workspace")
-        st.markdown('<div class="bac-sidebar-divider"></div>', unsafe_allow_html=True)
-
         valid_pages = set(pages)
         for group, group_pages in NAVIGATION_GROUPS:
             st.markdown(f'<div class="bac-nav-group">{group}</div>', unsafe_allow_html=True)
@@ -209,8 +217,7 @@ def render_metric_cards(
         columns = st.columns(len(row_metrics), gap="medium")
         for column, (label, value, help_text) in zip(columns, row_metrics):
             with column:
-                with st.container(border=True):
-                    st.metric(label, value, help=help_text)
+                st.metric(label, value, help=help_text)
 
 
 def render_feature_cards(
@@ -222,7 +229,7 @@ def render_feature_cards(
         for offset, (column, card) in enumerate(zip(columns, row_cards)):
             icon, title, description = card
             with column:
-                with st.container(border=True, key=f"bac_feature_card_{start + offset}"):
+                with st.container(key=f"bac_feature_card_{start + offset}"):
                     st.markdown(f":material/{icon}:")
                     st.markdown(f"**{title}**")
                     st.caption(description)
