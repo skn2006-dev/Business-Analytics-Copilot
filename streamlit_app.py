@@ -12,7 +12,7 @@ import streamlit as st
 
 from modules.business_insights import generate_business_insights
 from modules.data_cleaner import clean_data
-from modules.data_loader import load_dataset
+from modules.data_loader import SUPPORTED_EXTENSIONS, load_dataset
 from modules.data_profiler import classify_columns, profile_columns
 from modules.data_quality import (
     detect_convertible_columns,
@@ -37,12 +37,11 @@ from modules.statistical_analysis import (
 )
 from modules.ui_components import (
     apply_brand_styles,
-    render_feature_cards,
     render_metric_cards,
     render_page_intro,
+    render_global_header,
     render_sidebar_navigation,
     render_text_cards,
-    render_top_navigation,
 )
 
 
@@ -50,7 +49,7 @@ st.set_page_config(
     page_title="Business Analytics Copilot",
     page_icon=":material/analytics:",
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="auto",
 )
 
 for key, default in {
@@ -138,96 +137,93 @@ def show_data_required() -> None:
 
 def render_home() -> None:
     data = current_data()
-    hero_copy, preview = st.columns([1.45, 0.9], gap="large", vertical_alignment="center")
-    with hero_copy:
-        render_page_intro(
-            "Turn raw data into meaningful insights.",
-            "",
-            eyebrow="AI-powered business intelligence",
+    with st.container(key="bac_home_hero"):
+        hero_copy, preview = st.columns(
+            [1.25, 0.9],
+            gap="large",
+            vertical_alignment="center",
         )
-        st.markdown(
-            '<p class="bac-hero-copy">Upload your dataset, discover data quality issues, '
-            'automate cleaning, explore trends, and generate actionable business insights '
-            'from one intelligent workspace.</p>',
-            unsafe_allow_html=True,
-        )
-        with st.container(horizontal=True, vertical_alignment="center", gap="medium"):
+        with hero_copy:
+            render_page_intro(
+                "Turn your data into meaningful insights.",
+                "",
+                eyebrow="Business analytics workspace",
+            )
+            st.markdown(
+                '<p class="bac-hero-copy">Upload your dataset to clean, analyze and '
+                'discover actionable business insights.</p>',
+                unsafe_allow_html=True,
+            )
             st.button(
-                "Upload dataset",
+                "Upload Dataset",
                 icon=":material/upload_file:",
                 type="primary",
                 on_click=navigate_to_upload,
                 key="home_upload",
             )
-            st.markdown(
-                '<a class="bac-secondary-link" href="#features">Explore features <span>↓</span></a>',
-                unsafe_allow_html=True,
-            )
 
-    with preview:
-        with st.container(border=True, key="bac_workspace_preview"):
-            st.markdown('<div class="bac-preview-label">Workspace preview</div>', unsafe_allow_html=True)
-            if data is None:
-                st.markdown("### Start with your data")
-                st.caption("A clear view of your dataset, quality, and next useful questions.")
-                st.badge("Ready for a dataset", icon=":material/cloud_upload:", color="blue")
-                st.caption("CSV · Excel (.xlsx) · Excel (.xls)")
-            else:
-                groups = classify_columns(data)
-                st.markdown(f"**{st.session_state.source_name}**")
-                st.badge("Analysis workspace ready", icon=":material/check_circle:", color="green")
-                st.caption("Your dataset is ready to explore.")
-                render_metric_cards(
-                    [
-                        ("Rows", f"{len(data):,}", None),
-                        ("Columns", f"{len(data.columns):,}", None),
-                        ("Missing values", f"{int(data.isna().sum().sum()):,}", None),
-                        ("Duplicates", f"{int(data.duplicated().sum()):,}", None),
-                    ],
-                    columns_per_row=2,
-                )
-                st.caption(
-                    f"{len(groups['numerical'])} numerical · "
-                    f"{len(groups['categorical'])} categorical · "
-                    f"{len(groups['date'])} date columns"
-                )
+        with preview:
+            with st.container(border=True, key="bac_workspace_preview"):
+                st.subheader("Your Workspace")
+                if data is None:
+                    st.badge(
+                        "No dataset uploaded",
+                        icon=":material/cloud_off:",
+                        color="gray",
+                    )
+                    st.caption("Upload a dataset to see it here.")
+                else:
+                    st.badge(
+                        "Dataset ready",
+                        icon=":material/check_circle:",
+                        color="green",
+                    )
+                    st.markdown(f"**{st.session_state.source_name or 'Uploaded dataset'}**")
+                    st.caption(f"{len(data):,} rows · {len(data.columns):,} columns")
 
-    st.markdown('<div id="features"></div>', unsafe_allow_html=True)
-    st.subheader("From data to confident decisions")
-    render_feature_cards(
-        [
-            ("table_view", "Smart data profiling", "Understand your dataset through automated summaries and column analysis."),
-            ("cleaning_services", "Intelligent data cleaning", "Identify missing values, duplicates, inconsistent data, and outliers."),
-            ("monitoring", "Exploratory data analysis", "Discover patterns through interactive charts and statistical analysis."),
-            ("auto_awesome", "AI-powered recommendations", "Receive suggestions for KPIs, visualizations, and further analysis."),
-        ],
-        columns_per_row=4,
-    )
-
-    st.subheader("A guided analysis workflow")
-    workflow = [
-        ("Upload", "Bring in a CSV or Excel workbook."),
-        ("Profile", "Understand the fields and data quality."),
-        ("Clean", "Choose and approve every change."),
-        ("Analyze", "Explore statistics and interactive charts."),
-        ("Discover", "Review evidence-based insights and export."),
-    ]
-    steps = st.columns(5, gap="small")
-    for index, (column, (title, description)) in enumerate(zip(steps, workflow), start=1):
-        with column:
-            with st.container(key=f"bac_workflow_step_{index}"):
-                st.markdown(f'<span class="bac-step-number">{index}</span>', unsafe_allow_html=True)
-                st.markdown(f"**{title}**")
-                st.caption(description)
-
-    if data is not None:
-        st.subheader("Your latest dataset")
-        st.caption("The original upload stays unchanged while cleaning creates a separate working copy.")
-        st.dataframe(
-            data.head(8),
-            hide_index=True,
-            alt="A preview of the first eight records in the current dataset",
+    with st.container(key="bac_dataset_overview"):
+        st.subheader("Dataset Overview")
+        supported_formats = sorted(SUPPORTED_EXTENSIONS)
+        format_names = [extension.upper().lstrip(".") for extension in supported_formats]
+        metric_columns = st.columns(3, gap="small")
+        metrics = (
+            ("Total Datasets", "1" if data is not None else "0", None),
+            ("Total Rows", f"{len(data):,}" if data is not None else "0", None),
+            (
+                "Supported Formats",
+                str(len(format_names)),
+                ", ".join(format_names),
+            ),
         )
+        for column, (label, value, help_text) in zip(metric_columns, metrics):
+            with column:
+                st.metric(label, value, help=help_text, border=True)
+
+    st.subheader("Start Your Analysis")
+    st.markdown(
+        '<p class="bac-home-description">Upload your dataset to begin exploring data '
+        'quality, cleaning and business insights.</p>',
+        unsafe_allow_html=True,
+    )
+    with st.container(border=True, key="bac_start_analysis"):
+        icon_column, message_column, action_column = st.columns(
+            [0.18, 1.0, 0.55],
+            gap="medium",
+            vertical_alignment="center",
+        )
+        with icon_column:
+            with st.container(key="bac_upload_icon"):
+                st.markdown(":material/cloud_upload:")
+        with message_column:
+            st.markdown(f"**{' · '.join(format_names)} files**")
+        with action_column:
+            st.button(
+                "Upload Dataset",
+                type="primary",
+                width="stretch",
+                on_click=navigate_to_upload,
+                key="home_start_upload",
+            )
 
 
 def render_upload() -> None:
@@ -963,15 +959,11 @@ def render_exports(original: pd.DataFrame, *, page: str = "Export Results") -> N
 
 
 page = st.session_state.active_page
-render_top_navigation(page, navigate_to)
+render_global_header(page)
 render_sidebar_navigation(
     page,
     PAGES,
-    current_data() is not None,
-    st.session_state.source_name,
     navigate_to,
-    len(current_data()) if current_data() is not None else 0,
-    len(current_data().columns) if current_data() is not None else 0,
 )
 
 if page == "Home":

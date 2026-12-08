@@ -10,7 +10,15 @@ import streamlit as st
 
 PAGE_LABELS = {
     "Dataset Upload": "Upload dataset",
-    "Exploratory Data Analysis": "Exploratory data analysis",
+    "Data Overview": "Data overview",
+    "Data Quality": "Data quality",
+    "Data Cleaning": "Data cleaning",
+    "Cleaning Report": "Cleaning report",
+    "Exploratory Data Analysis": "Explore data",
+    "Statistical Analysis": "Statistics",
+    "AI Recommendations": "AI recommendations",
+    "Business Insights": "Business insights",
+    "Export Results": "Export results",
 }
 
 PAGE_ICONS = {
@@ -43,14 +51,6 @@ NAVIGATION_GROUPS = (
     ("Export", ("Export Results", "Reports")),
 )
 
-TOP_NAVIGATION = (
-    ("Overview", "Home"),
-    ("Workspace", "Dataset Upload"),
-    ("Analysis", "Exploratory Data Analysis"),
-    ("Insights", "Business Insights"),
-    ("Reports", "Reports"),
-)
-
 DARK_MODE_STYLES = """
 :root {
   --bac-background: #111827;
@@ -64,7 +64,7 @@ DARK_MODE_STYLES = """
   --bac-accent: #2dd4bf;
   --bac-accent-text: #2dd4bf;
   --bac-primary-soft: #1e3a5f;
-  --bac-sidebar-background: #182235;
+  --bac-sidebar-background: #0f172a;
   color-scheme: dark;
 }
 .stApp, [data-testid="stAppViewContainer"] { background: var(--bac-background) !important; color: var(--bac-text); }
@@ -78,13 +78,10 @@ DARK_MODE_STYLES = """
 .stApp [data-testid="stAlert"] { background: var(--bac-surface-muted); color: var(--bac-text); }
 .st-key-bac_global_header { background: var(--bac-background); }
 .st-key-bac_global_header .stButton > button[kind="primary"] { background: var(--bac-primary-soft) !important; }
-.st-key-bac_top_navigation .stButton > button[kind="primary"] { box-shadow: inset 0 -2px 0 var(--bac-primary); }
 .bac-sidebar-divider { border-color: var(--bac-border); }
-.bac-nav-group, .bac-sidebar-status-label, .bac-page-description,
-.bac-hero-copy, .bac-status-note { color: var(--bac-muted) !important; }
-.bac-eyebrow, .bac-step-number { color: var(--bac-accent-text); }
-.bac-step-number { background: #183c3d; }
-.bac-secondary-link { color: var(--bac-primary); }
+.bac-nav-group, .bac-page-description,
+.bac-hero-copy, .bac-home-description { color: var(--bac-muted) !important; }
+.bac-eyebrow { color: var(--bac-accent-text); }
 .bac-avatar { background: #243b58; color: #cfe4ff; }
 """
 
@@ -101,24 +98,16 @@ def display_page_name(page: str) -> str:
     return f":material/{icon}: {label}"
 
 
-def render_top_navigation(
-    current_page: str, on_navigate: Callable[[str], None]
-) -> None:
+def render_global_header(current_page: str) -> None:
     with st.container(key="bac_global_header", gap="small"):
-        brand, tools = st.columns(
-            [1.15, 1.45],
+        page_title, tools = st.columns(
+            [1.15, 1.85],
             gap="medium",
             vertical_alignment="center",
         )
-        with brand:
-            with st.container(
-                horizontal=True,
-                vertical_alignment="center",
-                gap="small",
-                key="bac_brand",
-            ):
-                st.markdown(":material/analytics:")
-                st.markdown("**Business Analytics Copilot**")
+        with page_title:
+            with st.container(key="bac_header_title"):
+                st.subheader(PAGE_LABELS.get(current_page, current_page))
         with tools:
             with st.container(
                 horizontal=True,
@@ -144,6 +133,7 @@ def render_top_navigation(
                     "GitHub",
                     "https://github.com/skn2006-dev/Business-Analytics-Copilot",
                     icon=":material/code:",
+                    type="tertiary",
                     help="Open the Business Analytics Copilot repository.",
                     key="bac_github",
                 )
@@ -155,31 +145,12 @@ def render_top_navigation(
                 ):
                     st.subheader("Workspace profile")
                     st.caption("Local session · no account connected")
-        with st.container(key="bac_top_navigation"):
-            nav_columns = st.columns(len(TOP_NAVIGATION), gap="small")
-            for column, (label, destination) in zip(nav_columns, TOP_NAVIGATION):
-                with column:
-                    is_active = current_page == destination or (
-                        destination == "Reports" and current_page == "Export Results"
-                    )
-                    column.button(
-                        label,
-                        type="primary" if is_active else "tertiary",
-                        width="stretch",
-                        key=f"topnav_{destination.lower().replace(' ', '_')}",
-                        on_click=on_navigate,
-                        args=(destination,),
-                    )
 
 
 def render_sidebar_navigation(
     current_page: str,
     pages: Sequence[str],
-    has_dataset: bool,
-    dataset_name: str | None,
     on_navigate: Callable[[str], None],
-    row_count: int = 0,
-    column_count: int = 0,
 ) -> None:
     with st.sidebar:
         with st.container(
@@ -190,7 +161,6 @@ def render_sidebar_navigation(
         ):
             st.markdown(":material/analytics:")
             st.markdown("**Business Analytics Copilot**")
-        st.caption("Your intelligent data analysis workspace.")
         st.markdown('<div class="bac-sidebar-divider"></div>', unsafe_allow_html=True)
 
         valid_pages = set(pages)
@@ -207,16 +177,6 @@ def render_sidebar_navigation(
                     on_click=on_navigate,
                     args=(page,),
                 )
-
-        st.markdown('<div class="bac-sidebar-status-label">Dataset status</div>', unsafe_allow_html=True)
-        with st.container(border=True, key="bac_dataset_status"):
-            if has_dataset:
-                st.badge("Dataset ready", icon=":material/check_circle:", color="green")
-                st.markdown(f"**{dataset_name or 'Uploaded dataset'}**")
-                st.caption(f"{row_count:,} rows · {column_count:,} columns")
-            else:
-                st.badge("No dataset loaded", icon=":material/cloud_off:", color="gray")
-                st.caption("Upload a file to begin your analysis.")
 
 
 def render_page_intro(
