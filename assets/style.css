@@ -1,0 +1,275 @@
+:root {
+    --bac-background: #f7f9fc;
+    --bac-surface: #ffffff;
+    --bac-surface-muted: #f1f5f9;
+    --bac-heading: #172b4d;
+    --bac-text: #1e293b;
+    --bac-muted: #64748b;
+    --bac-primary: #2563eb;
+    --bac-accent: #0d9488;
+    --bac-border: #e2e8f0;
+    --bac-shadow: 0 8px 24px rgba(23, 43, 77, 0.06);
+}
+
+.stApp,
+[data-testid="stAppViewContainer"] {
+    background: var(--bac-background);
+    color: var(--bac-text);
+}
+
+.block-container {
+    max-width: 1440px;
+    padding: 1.15rem 2.4rem 3rem;
+}
+
+.stApp h1,
+.stApp h2,
+.stApp h3 {
+    color: var(--bac-heading);
+    letter-spacing: -0.025em;
+}
+
+.stApp h1 {
+    font-size: clamp(1.8rem, 3vw, 2.35rem);
+    font-weight: 720;
+    line-height: 1.18;
+}
+
+.stApp h2 {
+    font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+    font-weight: 680;
+}
+
+.stApp p,
+.stApp label {
+    color: var(--bac-text);
+}
+
+.stApp [data-testid="stCaptionContainer"] {
+    color: var(--bac-muted);
+}
+
+[data-testid="stSidebar"] {
+    background: #f1f5f9;
+    border-right: 1px solid var(--bac-border);
+}
+
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"] {
+    gap: 0.7rem;
+}
+
+.st-key-bac_global_header {
+    background: var(--bac-background);
+    border-bottom: 1px solid var(--bac-border);
+    margin-bottom: 1.6rem;
+    padding: 0.35rem 0 0.9rem;
+}
+
+.st-key-bac_global_header .stButton > button {
+    font-size: 0.75rem;
+    min-height: 2.4rem;
+    padding: 0.35rem 0.35rem;
+}
+
+.st-key-bac_brand,
+.st-key-bac_sidebar_brand {
+    align-items: center;
+    color: var(--bac-heading);
+    gap: 0.55rem;
+}
+
+.st-key-bac_brand [data-testid="stMarkdownContainer"]:first-child,
+.st-key-bac_sidebar_brand [data-testid="stMarkdownContainer"]:first-child {
+    color: var(--bac-accent);
+    font-size: 1.8rem;
+    line-height: 1;
+}
+
+.st-key-bac_brand [data-testid="stMarkdownContainer"]:last-child,
+.st-key-bac_sidebar_brand [data-testid="stMarkdownContainer"]:last-child {
+    color: var(--bac-heading);
+    font-size: 0.88rem;
+    line-height: 1.2;
+}
+
+.bac-avatar {
+    align-items: center;
+    background: #dbeafe;
+    border-radius: 50%;
+    color: #1e40af;
+    display: flex;
+    font-size: 0.72rem;
+    font-weight: 750;
+    height: 2rem;
+    justify-content: center;
+    width: 2rem;
+}
+
+.bac-sidebar-divider {
+    border-top: 1px solid var(--bac-border);
+    margin: 0.2rem 0 0.65rem;
+}
+
+.bac-nav-group,
+.bac-sidebar-status-label {
+    color: var(--bac-muted);
+    font-size: 0.68rem;
+    font-weight: 750;
+    letter-spacing: 0.09em;
+    margin: 0.7rem 0 0.15rem;
+    text-transform: uppercase;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] {
+    margin-top: -0.35rem;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] label {
+    border-radius: 0.65rem;
+    padding: 0.17rem 0.4rem;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
+    background: rgba(37, 99, 235, 0.07);
+}
+
+[data-testid="stSidebar"] [data-testid="stVerticalBlockBorderWrapper"],
+.stApp [data-testid="stVerticalBlockBorderWrapper"] {
+    background: var(--bac-surface);
+    border-color: var(--bac-border);
+    border-radius: 1rem;
+    box-shadow: var(--bac-shadow);
+}
+
+.stMetric {
+    background: var(--bac-surface);
+    border-radius: 0.95rem;
+    min-height: 6rem;
+}
+
+.stMetric label {
+    color: var(--bac-muted);
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.stMetric [data-testid="stMetricValue"] {
+    color: var(--bac-heading);
+    font-size: 1.65rem;
+    font-weight: 720;
+}
+
+.stButton > button,
+.stDownloadButton > button {
+    border-radius: 0.7rem;
+    font-weight: 650;
+    min-height: 2.55rem;
+    transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.stButton > button:hover,
+.stDownloadButton > button:hover {
+    border-color: var(--bac-primary);
+}
+
+.stApp [data-testid="stFileUploaderDropzone"] {
+    background: var(--bac-surface);
+    border: 1px dashed #94a3b8;
+    border-radius: 1rem;
+}
+
+.stApp [data-testid="stDataFrame"],
+.stApp [data-testid="stTable"] {
+    border: 1px solid var(--bac-border);
+    border-radius: 0.8rem;
+    overflow: hidden;
+}
+
+.bac-eyebrow {
+    color: var(--bac-accent);
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    margin: 0.2rem 0 0.5rem;
+    text-transform: uppercase;
+}
+
+.bac-page-description {
+    color: var(--bac-muted) !important;
+    font-size: 1rem;
+    line-height: 1.65;
+    margin-top: -0.25rem;
+    max-width: 70rem;
+}
+
+.bac-hero-copy {
+    color: var(--bac-muted);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    max-width: 46rem;
+}
+
+.bac-preview-label {
+    color: var(--bac-muted);
+    font-size: 0.72rem;
+    font-weight: 750;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.bac-step-number {
+    align-items: center;
+    background: #e0f2f1;
+    border-radius: 50%;
+    color: #0d9488;
+    display: inline-flex;
+    font-size: 0.85rem;
+    font-weight: 750;
+    height: 2rem;
+    justify-content: center;
+    margin-bottom: 0.55rem;
+    width: 2rem;
+}
+
+.bac-status-note {
+    color: var(--bac-muted);
+    font-size: 0.84rem;
+    line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+    .block-container {
+        padding: 0.8rem 1rem 2rem;
+    }
+
+    .st-key-bac_global_header {
+        margin-bottom: 1rem;
+    }
+
+    .stMetric {
+        min-height: 5rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .block-container {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+    }
+
+    .stApp h1 {
+        font-size: 1.8rem;
+    }
+
+    .st-key-bac_top_navigation {
+        display: none;
+    }
+
+    .st-key-bac_global_header .bac-avatar {
+        display: none;
+    }
+
+    .stMetric [data-testid="stMetricValue"] {
+        font-size: 1.35rem;
+    }
+}
