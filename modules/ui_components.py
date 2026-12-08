@@ -104,8 +104,12 @@ def display_page_name(page: str) -> str:
 def render_top_navigation(
     current_page: str, on_navigate: Callable[[str], None]
 ) -> None:
-    with st.container(key="bac_global_header"):
-        brand, tools = st.columns([1.6, 1.4], vertical_alignment="center")
+    with st.container(key="bac_global_header", gap="small"):
+        brand, tools = st.columns(
+            [1.15, 1.45],
+            gap="medium",
+            vertical_alignment="center",
+        )
         with brand:
             with st.container(
                 horizontal=True,
@@ -114,18 +118,21 @@ def render_top_navigation(
                 key="bac_brand",
             ):
                 st.markdown(":material/analytics:")
-                st.markdown("**Business Analytics**  \nCopilot")
+                st.markdown("**Business Analytics Copilot**")
         with tools:
-            toggle, help_column, profile_column = st.columns(
-                [1.25, 0.9, 0.7], vertical_alignment="center", gap="small"
-            )
-            with toggle:
+            with st.container(
+                horizontal=True,
+                horizontal_alignment="right",
+                vertical_alignment="center",
+                gap="small",
+                wrap=True,
+                key="bac_header_actions",
+            ):
                 st.toggle(
                     "Theme",
                     key="ui_dark_mode",
                     help="Switch between light and dark themes.",
                 )
-            with help_column:
                 with st.popover("Help", icon=":material/help_outline:"):
                     st.subheader("How to use your workspace")
                     st.write(
@@ -133,9 +140,15 @@ def render_top_navigation(
                         "then select and apply cleaning actions before exploring the results."
                     )
                     st.caption("Your uploaded data remains in this browser session.")
-            with profile_column:
+                st.link_button(
+                    "GitHub",
+                    "https://github.com/skn2006-dev/Business-Analytics-Copilot",
+                    icon=":material/code:",
+                    help="Open the Business Analytics Copilot repository.",
+                    key="bac_github",
+                )
                 with st.popover(
-                    "BA",
+                    "Profile",
                     icon=":material/person:",
                     help="Open the workspace profile.",
                     key="bac_profile",
@@ -169,6 +182,17 @@ def render_sidebar_navigation(
     column_count: int = 0,
 ) -> None:
     with st.sidebar:
+        with st.container(
+            horizontal=True,
+            vertical_alignment="center",
+            gap="small",
+            key="bac_sidebar_brand",
+        ):
+            st.markdown(":material/analytics:")
+            st.markdown("**Business Analytics Copilot**")
+        st.caption("Your intelligent data analysis workspace.")
+        st.markdown('<div class="bac-sidebar-divider"></div>', unsafe_allow_html=True)
+
         valid_pages = set(pages)
         for group, group_pages in NAVIGATION_GROUPS:
             st.markdown(f'<div class="bac-nav-group">{group}</div>', unsafe_allow_html=True)
